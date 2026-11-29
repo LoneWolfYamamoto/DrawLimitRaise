@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>DrawLimitRaise</AssemblyName>
+    <RootNamespace>DrawLimitRaise</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>LoneWolfYamamoto</Authors>
+    <Copyright>Copyright (c) 2026 LoneWolfYamamoto</Copyright>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- No debug file and no build-machine paths inside the DLL. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Folder that holds SharpPluginLoader.Core.dll (copy it from <game>\nativePC\plugins\CSharp\Loader\). -->
+    <SplRefDir Condition="'$(SplRefDir)' == ''">$(MSBuildProjectDirectory)\ref\</SplRefDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="SharpPluginLoader.Core">
+      <HintPath>$(SplRefDir)SharpPluginLoader.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
