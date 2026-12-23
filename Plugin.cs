@@ -1,4 +1,4 @@
-// DrawLimitRaise 1.0.0 (SharpPluginLoader 2.0.0, MHW:IB 15.23 = build 421810).
+// DrawLimitRaise 1.0.1 (SharpPluginLoader 2.0.0, MHW:IB 15.23 = build 421810).
 //
 // Purpose: stop a crash in the Guiding Lands when the game's draw list overflows. Every frame the unit manager sMhUnit
 // ([exe+0x51238C8]) builds a draw list:
@@ -106,7 +106,7 @@ namespace DrawLimitRaise
     {
         public string Name => "DrawLimitRaise";
         public string Author => "LoneWolfYamamoto";
-        private const string Ver = "1.0.0";
+        private const string Ver = "1.0.1";
         private const uint Build421810 = 0x66D13CB6;
         private const long UnitPtrRva = 0x51238C8;              // static pointer to the sMhUnit instance
         private const int OffDraw = 0x3DDE70;                   // DrawHeader
@@ -669,8 +669,13 @@ namespace DrawLimitRaise
             }
         }
 
+        public void OnUpdate(float deltaTime) => EmbeddedModMenu.EmbeddedMenu.Update();
+
+        public void OnImGuiFreeRender() => EmbeddedModMenu.EmbeddedMenu.Draw();
+
         public void OnLoad()
         {
+            EmbeddedModMenu.EmbeddedMenu.Attach(this);
             try
             {
                 LoadConfig();
@@ -711,6 +716,7 @@ namespace DrawLimitRaise
 
         public void OnUnload()
         {
+            EmbeddedModMenu.EmbeddedMenu.Detach();
             try
             {
                 try { Write("unload (the raised limit stays in memory until the game closes)"); } catch { }
